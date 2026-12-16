@@ -94,6 +94,13 @@ final class KeyStateMachine {
         return .none
     }
 
+    /// The key went to apps as a plain letter, so it is a tap and must not
+    /// later resolve as a hold whose release would never be seen.
+    func onPassedThroughPress(at timestamp: TimeInterval) {
+        state = .tap
+        pressTimestamp = timestamp
+    }
+
     func onRelease(at timestamp: TimeInterval) -> KeyMachineAction {
         switch state {
         case .undecided:

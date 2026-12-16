@@ -60,7 +60,7 @@ final class TapHoldEngine {
             let realFlags = event.flags.intersection(Self.physicalModifierMask).subtracting(syntheticModifierFlags)
             if !realFlags.isEmpty {
                 passedThroughKeys.insert(keyCode)
-                _ = machine.onPress(at: timestamp)
+                machine.onPassedThroughPress(at: timestamp)
                 for (code, m) in machines where code != keyCode {
                     m.recordOtherEvent(at: timestamp)
                 }
